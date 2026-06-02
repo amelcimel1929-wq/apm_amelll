@@ -1,12 +1,32 @@
 <?php
 
+use App\Http\Controllers\GeneratReportController;
+use App\Http\Controllers\KategoriPengaduanContoller;
+use App\Http\Controllers\LaporanMasukController;
+use App\Http\Controllers\LoginAdminController;
+use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserPengaduanController;
+use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('pages.users.index');
 });
 
-Route::get('/dashboard',[App\Http\Controllers\DashboardController::class,'index']
-);
+Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
 
 Route::resource('/masyarakat', App\Http\Controllers\MasyarakatController::class);
+Route::resource('/pegawai', PegawaiController::class);
+Route::resource('/kategori',KategoriPengaduanContoller::class);
+Route::get('/profile',[ProfileController::class,'index'])->name('profile.index');
+Route::get('/profile/detail',[ProfileController::class,'detail'])->name('profile.detail');
+Route::get('/laporanmasuk',[LaporanMasukController::class,'index'])->name('laporanmasuk.index');
+Route::get('/laporanmasuk/detail',[LaporanMasukController::class,'detail'])->name('laporanmasuk.detail');
+Route::get('/generatereport',[GeneratReportController::class,'index'])->name('generatereport.index');
+Route::get('/generatereport/periode',[GeneratReportController::class,'periode'])->name('generatereport.periode');
+Route::get('/generatereport/rekap',[GeneratReportController::class,'rekap'])->name('generatereport.rekap');
+Route::get('/loginadmin', [LoginAdminController::class, 'index'])->name('loginadmin');
+
+Route::resource('/pengaduanku',UserPengaduanController::class);
+Route::get('/profileuser',[UserProfileController::class,'index']);

@@ -30,7 +30,7 @@
                                     <td>Lukman</td>
                                     <td>Bandung</td>
                                     <td>
-                                        <a href="/masyarakat-add.html" class="btn btn-warning btn-xs"
+                                        <a href="/masyarakat/1/edit" class="btn btn-warning btn-xs"
                                             title="Edit Masyarakat">
                                             <li class="fa fa-edit"></li>
                                         </a>

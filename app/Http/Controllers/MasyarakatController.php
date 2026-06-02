@@ -11,7 +11,12 @@ class MasyarakatController extends Controller
      */
     public function index()
     {
-        return view("pages.admin.masyarakat.index");
+        return view("pages.admin.masyarakat.index",[
+            'title' => 'APM | Masyarakat',
+            'header' => 'Masyarakat',
+            'breadcrumb1' => 'Masyarakat',
+            'breadcrumb2' => 'Index',
+        ]);
     }
 
     /**
@@ -19,7 +24,12 @@ class MasyarakatController extends Controller
      */
     public function create()
     {
-        return view("pages.admin.masyarakat.create");
+        return view("pages.admin.masyarakat.create",[
+            'title' => 'APM | Masyarakat',
+            'header' => 'Masyarakat',
+            'breadcrumb1' => 'Masyarakat',
+            'breadcrumb2' => 'Create',
+        ]);
     }
 
     /**
@@ -43,7 +53,12 @@ class MasyarakatController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return view("pages.admin.masyarakat.edit",[
+            'title' => 'APM | Masyarakat',
+            'header' => 'Masyarakat',
+            'breadcrumb1' => 'Masyarakat',
+            'breadcrumb2' => 'Edit',
+        ]);
     }
 
     /**

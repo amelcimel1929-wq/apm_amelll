@@ -6,7 +6,7 @@
                 <div class="card">
                     <div class="card-header">
                         <h3 class="card-title">Form Add Data Masyarakat</h3>
-                        <a href="/masyarakat.html" class="btn float-right btn-outline-warning btn-md">
+                        <a href="{{ route('masyarakat.index') }}" class="btn float-right btn-outline-warning btn-md">
                             <li class="fa fa-undo"></li> Kembali
                         </a>
                     </div>
@@ -52,9 +52,9 @@
                                 </div>
                             </div>
                             <div class="col-md-12 col-sm-12">
-                                <a href="/masyarakat.html" class="btn btn-success btn-md float-right">
+                                <a href="{{ route('masyarakat.index') }}" class="btn btn-success btn-md float-right">
                                     <li class="fa fa-save"></li> Simpan
-                                </a href="/masyarakat.html">
+                                </a>
                             </div>
                         </div>
                     </div>

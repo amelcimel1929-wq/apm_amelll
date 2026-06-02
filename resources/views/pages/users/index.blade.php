@@ -10,8 +10,8 @@
   <meta content="" name="keywords">
 
   <!-- Favicons -->
-  <link href="assetsuser/img/favicon.png" rel="icon">
-  <link href="assetsuser/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/assetsuser/img/favicon.png" rel="icon">
+  <link href="/assetsuser/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
   <link
@@ -19,14 +19,14 @@
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
-  <link href="assetsuser/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assetsuser/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assetsuser/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assetsuser/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assetsuser/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="/assetsuser/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assetsuser/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assetsuser/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="/assetsuser/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/assetsuser/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
-  <link href="assetsuser/css/style.css" rel="stylesheet">
+  <link href="/assetsuser/css/style.css" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: eNno - v4.10.0
@@ -69,7 +69,7 @@
           <h5>Sampaikan aduanmu sekarang, dan kami siap menanggapi secara cepat.</h5>
         </div>
         <div class="col-lg-6 order-1 order-lg-2 hero-img">
-          <img src="assetsuser/img/hero-img.png" class="img-fluid animated" alt="">
+          <img src="/assetsuser/img/hero-img.png" class="img-fluid animated" alt="">
         </div>
       </div>
     </div>
@@ -274,15 +274,15 @@
       class="bi bi-arrow-up-short"></i></a>
 
   <!-- Vendor JS Files -->
-  <script src="assetsuser/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assetsuser/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assetsuser/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assetsuser/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assetsuser/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assetsuser/vendor/php-email-form/validate.js"></script>
+  <script src="/assetsuser/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="/assetsuser/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/assetsuser/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="/assetsuser/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="/assetsuser/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="/assetsuser/vendor/php-email-form/validate.js"></script>
 
   <!-- Template Main JS File -->
-  <script src="assetsuser/js/main.js"></script>
+  <script src="/assetsuser/js/main.js"></script>
 
 </body>
 
