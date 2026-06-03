@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Users extends Model
+class Users extends Authenticatable
 {
     protected $table = 'users';
 
@@ -13,16 +13,21 @@ class Users extends Model
 
     public $incrementing = false;
 
-    public $timestamps = false;
-
     protected $fillable = [
-        'id',
-        'nik',
         'name',
+        'email',
+        'password',
+        'nik',
         'jenis_kelamin',
         'alamat',
-        'no_telp',
         'role',
+        'no_telp'
+    
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
     ];
 
     public function pengaduans(): HasMany
