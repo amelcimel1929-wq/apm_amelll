@@ -18,7 +18,7 @@ Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'inde
 
 Route::resource('/masyarakat', App\Http\Controllers\MasyarakatController::class);
 Route::resource('/pegawai', PegawaiController::class);
-Route::resource('/kategori',KategoriPengaduanContoller::class);
+Route::resource('/kategori', KategoriPengaduanContoller::class)->except(['show']);
 Route::get('/profile',[ProfileController::class,'index'])->name('profile.index');
 Route::get('/profile/detail',[ProfileController::class,'detail'])->name('profile.detail');
 Route::get('/laporanmasuk',[LaporanMasukController::class,'index'])->name('laporanmasuk.index');

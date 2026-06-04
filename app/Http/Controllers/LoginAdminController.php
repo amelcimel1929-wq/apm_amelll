@@ -28,10 +28,11 @@ class LoginAdminController extends Controller
         ])->onlyInput('email');
        }
     }
-    public function signout.admin(Request $request)
+    public function signoutAdmin(Request $request)
     {
+        Auth::logout();
         $request->session()->invalidate();
-        $request->session()->regenerate();
+        $request->session()->regenerateToken();
         return redirect('/loginadmin');
     }
 }

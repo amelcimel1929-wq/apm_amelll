@@ -24,43 +24,27 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>1</td>
-                                            <td>3207172222000000</td>
-                                            <td>Lukman</td>
-                                            <td>Admin</td>
+                                        @forelse ($dataPegawai as $pegawai)
+                                     <tr>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $pegawai->nik }}</td>
+                                            <td>{{ $pegawai->name }}</td>
+                                            <td>{{ $pegawai->role }}</td>
                                             <td>
-                                                <a href="/pegawai/l/edit" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
+                                        <a href="{{ route('pegawai.edit', $pegawai->id) }}"
+                                        class="btn btn-warning btn-xs">
+                                        <li class="fa fa-edit"></li>
+                                        </a>
+                                        </td>
                                         </tr>
+                                        @empty
                                         <tr>
-                                            <td>2</td>
-                                            <td>3207172222000000</td>
-                                            <td>Fery</td>
-                                            <td>Petugas</td>
-                                            <td>
-                                                <a href="pegawai-detail.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>3</td>
-                                            <td>3207172222000000</td>
-                                            <td>Samsu</td>
-                                            <td>Admin</td>
-                                            <td>
-                                                <a href="pegawai-detail.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    </tbody>
+                                    <td colspan="5" class="text-center">
+                                          Data Pegawai Belum Ada
+                                     </td>
+                                    </tr>
+                                        @endforelse
+                                     </tbody>
                                 </table>
                             </div>
                             <!-- /.card-body -->

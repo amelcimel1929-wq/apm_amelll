@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Users;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class MasyarakatController extends Controller
 {
@@ -16,6 +19,7 @@ class MasyarakatController extends Controller
             'header' => 'Masyarakat',
             'breadcrumb1' => 'Masyarakat',
             'breadcrumb2' => 'Index',
+            'dataMasyarakat' => Users::where('role', 'masyarakat',)->get(),
         ]);
     }
 
@@ -37,7 +41,29 @@ class MasyarakatController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $dataValidasi = $request->validate([
+            'textNik' => 'required|string|max:50|unique:users,nik',
+            'textNama' => 'required|string|max:255',
+            'selectJenisKelamin' => 'required|in:Laki-laki,Perempuan',
+            'textNoTelp' => 'required|string|max:15',
+            'textAlamat' => 'required|string',
+            'textEmail' => 'required|email|unique:users,email',
+            'textPassword' => 'required|string|min:6',
+        ]);
+
+        $masyarakat = new Users();
+        $masyarakat->id = (string) Str::uuid();
+        $masyarakat->nik = $dataValidasi['textNik'];
+        $masyarakat->name = $dataValidasi['textNama'];
+        $masyarakat->jenis_kelamin = $dataValidasi['selectJenisKelamin'];
+        $masyarakat->no_telp = $dataValidasi['textNoTelp'];
+        $masyarakat->alamat = $dataValidasi['textAlamat'];
+        $masyarakat->email = $dataValidasi['textEmail'];
+        $masyarakat->password = bcrypt($dataValidasi['textPassword']);
+        $masyarakat->role = 'masyarakat';
+        $masyarakat->save();
+
+        return redirect()->route('masyarakat.index')->with('success', 'Data masyarakat berhasil disimpan.');
     }
 
     /**
@@ -58,6 +84,7 @@ class MasyarakatController extends Controller
             'header' => 'Masyarakat',
             'breadcrumb1' => 'Masyarakat',
             'breadcrumb2' => 'Edit',
+            'dataMasyarakat' => Users::where('role', 'masyarakat',)->where('id', $id)->firstOrFail(),
         ]);
     }
 
@@ -66,7 +93,41 @@ class MasyarakatController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $masyarakat = Users::where('role', 'masyarakat',)->where('id', $id)->firstOrFail();
+
+        $dataValidasi = $request->validate([
+            'textNik' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('users', 'nik')->ignore($masyarakat->id),
+            ],
+            'textNama' => 'required|string|max:255',
+            'selectJenisKelamin' => 'required|in:Laki-laki,Perempuan',
+            'textNoTelp' => 'required|string|max:15',
+            'textAlamat' => 'required|string',
+            'textEmail' => [
+                'required',
+                'email',
+                Rule::unique('users', 'email')->ignore($masyarakat->id),
+            ],
+            'textPassword' => 'nullable|string|min:6',
+        ]);
+
+        $masyarakat->nik = $dataValidasi['textNik'];
+        $masyarakat->name = $dataValidasi['textNama'];
+        $masyarakat->jenis_kelamin = $dataValidasi['selectJenisKelamin'];
+        $masyarakat->no_telp = $dataValidasi['textNoTelp'];
+        $masyarakat->alamat = $dataValidasi['textAlamat'];
+        $masyarakat->email = $dataValidasi['textEmail'];
+
+        if ($request->filled('textPassword')) {
+            $masyarakat->password = bcrypt($dataValidasi['textPassword']);
+        }
+
+        $masyarakat->save();
+
+        return redirect()->route('masyarakat.index')->with('success', 'Data masyarakat berhasil diperbarui.');
     }
 
     /**

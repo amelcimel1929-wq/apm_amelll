@@ -2,29 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoryPengaduan;
 use Illuminate\Http\Request;
 
 class KategoriPengaduanContoller extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        return view('pages.admin.kategori.index',[
+        return view('pages.admin.kategori.index', [
             'title' => 'APM | Kategori',
             'header' => 'Kategori',
             'breadcrumb1' => 'Kategori',
             'breadcrumb2' => 'Index',
+            'dataKategori' => KategoryPengaduan::all(),
         ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return view('pages.admin.kategori.create',[
+        return view('pages.admin.kategori.create', [
             'title' => 'APM | Kategori',
             'header' => 'Kategori',
             'breadcrumb1' => 'Kategori',
@@ -32,48 +28,51 @@ class KategoriPengaduanContoller extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nama_kategori' => 'required',
+            'deskripsi' => 'required',
+        ]);
+
+        KategoryPengaduan::create([
+            'nama_kategori' => $request->nama_kategori,
+            'deskripsi' => $request->deskripsi,
+        ]);
+
+        return redirect()->route('kategori.index')
+            ->with('success', 'Kategori berhasil ditambahkan');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        return view('pages.admin.kategori.edit',[
+        return view('pages.admin.kategori.edit', [
             'title' => 'APM | Kategori',
             'header' => 'Kategori',
             'breadcrumb1' => 'Kategori',
             'breadcrumb2' => 'Edit',
+            'dataKategori' => KategoryPengaduan::findOrFail($id),
         ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $kategori = KategoryPengaduan::findOrFail($id);
+
+        $kategori->update([
+            'nama_kategori' => $request->nama_kategori,
+            'deskripsi' => $request->deskripsi,
+        ]);
+
+        return redirect()->route('kategori.index')
+            ->with('success', 'Kategori berhasil diubah');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        //
+        KategoryPengaduan::destroy($id);
+
+        return redirect()->route('kategori.index')
+            ->with('success', 'Kategori berhasil dihapus');
     }
 }
