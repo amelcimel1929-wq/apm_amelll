@@ -14,7 +14,12 @@
                         <img src="{{ asset('dist/img/user2-160x160.jpg') }}" class="img-circle elevation-2" alt="User Image">
                     </div>
                     <div class="info">
-                        <a href="#" class="d-block">Admin</a>
+                        <a href="{{ route('profile.index') }}" class="d-block">
+                            {{ auth()->user()?->name ?? 'Admin' }}
+                        </a>
+                        <small class="text-muted">
+                            {{ ucfirst(auth()->user()?->role ?? 'admin') }}
+                        </small>
                     </div>
                 </div>
 
@@ -82,9 +87,15 @@
                                 </p>
                             </a>
                         </li>
-                        <button class="btn btn-secondary btn-md">
-                            <li class="fa fa-sign-out-alt"></li> Logout
-                        </button>
+                        <li class="nav-item mt-2">
+                            <form action="{{ route('logoutadmin') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="nav-link btn btn-link text-left text-danger">
+                                    <i class="nav-icon fas fa-sign-out-alt"></i>
+                                    <p>Logout</p>
+                                </button>
+                            </form>
+                        </li>
                     </ul>
                 </nav>
                 <!-- /.sidebar-menu -->

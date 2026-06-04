@@ -6,12 +6,19 @@
                         <div class="card">
                             <div class="card-header">
                                 <h3 class="card-title">Data Kategori</h3>
-                                <a href="/kategori/create" class="btn float-right btn-outline-secondary btn-md">
-                                    <li class="fa fa-plus"></li> Add Data Kategori
+                                <a href="{{ route('kategori.create') }}" class="btn float-right btn-outline-secondary btn-md">
+                                    <i class="fa fa-plus"></i> Add Data Kategori
                                 </a>
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
+
+                                @if(session('success'))
+                                    <div class="alert alert-success alert-dismissible">
+                                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                                        {{ session('success') }}
+                                    </div>
+                                @endif
 
                                 <table id="example1" class="table table-bordered table-striped">
                                     <thead>
@@ -23,29 +30,25 @@
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        @foreach($dataKategori as $index => $kategori)
                                         <tr>
-                                            <td>1</td>
-                                            <td>Kekerasan</td>
-                                            <td>Deskripsi tentang jenis pengaduan kekerasan</td>
+                                            <td>{{ $index + 1 }}</td>
+                                            <td>{{ $kategori->nama_kategori }}</td>
+                                            <td>{{ $kategori->deskripsi }}</td>
                                             <td>
-                                                <a href="/kategori/1/edit" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
+                                                <a href="{{ route('kategori.edit', $kategori->id) }}" class="btn btn-warning btn-xs" title="Edit Kategori">
+                                                    <i class="fa fa-edit"></i>
                                                 </a>
+                                                <form action="{{ route('kategori.destroy', $kategori->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin hapus kategori ini?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-xs" title="Hapus Kategori">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
                                             </td>
                                         </tr>
-                                        <tr>
-                                            <td>2</td>
-                                            <td>Pencemaran</td>
-                                            <td>Deskripsi tentang jenis pengaduan Pencemaran Lingkungan</td>
-                                            <td>
-                                                <a href="kategori-add.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                        
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Users extends Authenticatable
 {
@@ -14,6 +15,7 @@ class Users extends Authenticatable
     public $incrementing = false;
 
     protected $fillable = [
+        'id',
         'name',
         'email',
         'password',
@@ -21,14 +23,23 @@ class Users extends Authenticatable
         'jenis_kelamin',
         'alamat',
         'role',
-        'no_telp'
-    
+        'no_telp',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+        static::creating(function ($model) {
+            if (empty($model->id)) {
+                $model->id = (string) Str::uuid();
+            }
+        });
+    }
 
     public function pengaduans(): HasMany
     {
