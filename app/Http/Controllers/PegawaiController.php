@@ -17,7 +17,7 @@ class PegawaiController extends Controller
             'header' => 'Pegawai',
             'breadcrumb1' => 'Pegawai',
             'breadcrumb2' => 'Index',
-            'dataPegawai' => Users::all(),
+            'dataPegawai' => Users::whereIn('role', ['admin', 'petugas'])->get(),
         ]);
     }
 

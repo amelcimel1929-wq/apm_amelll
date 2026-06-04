@@ -42,16 +42,25 @@
   <header id="header" class="fixed-top">
     <div class="container d-flex align-items-center justify-content-between">
 
-      <h1 class="logo"><a href="index.html">APM</a></h1>
-      <!-- Uncomment below if you prefer to use an image logo -->
-      <!-- <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="" class="img-fluid"></a> -->
+      <h1 class="logo"><a href="/">APM</a></h1>
 
       <nav id="navbar" class="navbar">
         <ul>
           <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
-          <li><a class="nav-link scrollto" href="#featured-services">information</a></li>
+          <li><a class="nav-link scrollto" href="#featured-services">Informasi</a></li>
           <li><a class="nav-link scrollto" href="#contact">Kontak Kami</a></li>
-          <li><a class="nav-link scrollto" href="#register">Register / Login</a></li>
+          @auth
+            <li><a class="nav-link" href="{{ route('pengaduanku.index') }}">Pengaduanku</a></li>
+            <li><a class="nav-link" href="{{ route('profileuser.index') }}">Profile</a></li>
+            <li>
+              <form id="logout-form-landing" action="{{ route('logout.masyarakat') }}" method="POST" class="d-none">
+                @csrf
+              </form>
+              <a class="nav-link" href="#" onclick="event.preventDefault(); document.getElementById('logout-form-landing').submit();">Signout</a>
+            </li>
+          @else
+            <li><a class="nav-link scrollto" href="#register">Register / Login</a></li>
+          @endauth
         </ul>
         <i class="bi bi-list mobile-nav-toggle"></i>
       </nav><!-- .navbar -->
@@ -148,15 +157,24 @@
                 <h4 class="card-title text-center">Login</h4>
               </div>
               <div class="card-body">
-                <div class="form form-group">
-                  <label for="textEmail">Email</label>
-                  <input type="email" class="form form-control" id="textEmail">
-                </div>
-                <div class="form form-group">
-                  <label for="textPasswordLogin">Email</label>
-                  <input type="password" class="form form-control" id="textPasswordLogin">
-                </div>
-                <a href="user-pengaduanku.html" class="btn btn-success btn-md mt-3 d-flex"><i class="icon bi bi-lock"></i> Login</a>
+                <form action="{{ route('login.masyarakat') }}" method="POST">
+                  @csrf
+                  <div class="form form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" name="email" id="loginEmail" class="form form-control @error('login_email') is-invalid @enderror" value="{{ old('email') }}" placeholder="contoh : apm@gmail.com">
+                    @error('login_email')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                  <div class="form form-group mt-3">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" name="password" id="loginPassword" class="form form-control @error('login_password') is-invalid @enderror">
+                    @error('login_password')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                  <button type="submit" class="btn btn-success btn-md mt-3 d-flex align-items-center gap-1"><i class="icon bi bi-lock"></i> Login</button>
+                </form>
               </div>
             </div>
           </div>
@@ -166,42 +184,62 @@
                 <h4 class="card-title text-center">Form Register</h4>
               </div>
               <div class="card-body">
-                <div class="form form-group">
-                  <label for="textNik">NIK</label>
-                  <input type="text" name="textNik" class="form form-control" placeholder="contoh : 3201234556777">
-                </div>
-                <div class="form form-group mt-3">
-                  <label for="textNama">Nama</label>
-                  <input type="text" name="textNama" class="form form-control" placeholder="Nama Lengkap">
-                </div>
-                <div class="form form-group mt-3">
-                  <label for="selectJenisKelamin">Jenis Kelamin</label>
-                  <select name="selectJenisKelamin" class="form form-control">
-                    <option value="Laki-laki">Laki-laki</option>
-                    <option value="Perempuan">Perempuan</option>
-                  </select>
-                </div>
-                <div class="form form-group mt-3">
-                  <label for="textNomorTelepon">Nomor Telepon</label>
-                  <input type="text" name="textNomorTelepon" class="form form-control"
-                    placeholder="contoh : +62388584494949">
-                </div>
-
-                <div class="form form-group">
-                  <label for="textAlamat">Alamat</label>
-                  <input type="text" name="textAlamat" class="form form-control" placeholder="alamat lengkap">
-                </div>
-                <div class="form form-group mt-3">
-                  <label for="textEmail">Email</label>
-                  <input type="email" name="textEmail" class="form form-control" placeholder="contoh : apm@gmail.com">
-                </div>
-                <div class="form form-group mt-3">
-                  <label for="textPassword">Password</label>
-                  <input type="password" name="textPassword" class="form form-control">
-                </div>
-                <!-- <div class="form form-group mt-3 d-flex align-items-center justify-content-between"> -->
-                <button type="button" class="btn btn-success btn-md mt-4 btn-block"><i class="bi bi-card-checklist"></i> Register</button>
-                <!-- </div> -->
+                <form action="{{ route('register.masyarakat') }}" method="POST">
+                  @csrf
+                  <div class="form form-group">
+                    <label for="textNik">NIK</label>
+                    <input type="text" name="textNik" id="textNik" class="form form-control @error('textNik') is-invalid @enderror" value="{{ old('textNik') }}" placeholder="contoh : 3201234556777">
+                    @error('textNik')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                  <div class="form form-group mt-3">
+                    <label for="textNama">Nama</label>
+                    <input type="text" name="textNama" id="textNama" class="form form-control @error('textNama') is-invalid @enderror" value="{{ old('textNama') }}" placeholder="Nama Lengkap">
+                    @error('textNama')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                  <div class="form form-group mt-3">
+                    <label for="selectJenisKelamin">Jenis Kelamin</label>
+                    <select name="selectJenisKelamin" id="selectJenisKelamin" class="form form-control @error('selectJenisKelamin') is-invalid @enderror">
+                      <option value="Laki-laki" {{ old('selectJenisKelamin') == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                      <option value="Perempuan" {{ old('selectJenisKelamin') == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                    </select>
+                    @error('selectJenisKelamin')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                  <div class="form form-group mt-3">
+                    <label for="textNomorTelepon">Nomor Telepon</label>
+                    <input type="text" name="textNomorTelepon" id="textNomorTelepon" class="form form-control @error('textNomorTelepon') is-invalid @enderror" value="{{ old('textNomorTelepon') }}" placeholder="contoh : +62388584494949">
+                    @error('textNomorTelepon')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                  <div class="form form-group mt-3">
+                    <label for="textAlamat">Alamat</label>
+                    <input type="text" name="textAlamat" id="textAlamat" class="form form-control @error('textAlamat') is-invalid @enderror" value="{{ old('textAlamat') }}" placeholder="alamat lengkap">
+                    @error('textAlamat')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                  <div class="form form-group mt-3">
+                    <label for="textEmail">Email</label>
+                    <input type="email" name="textEmail" id="textEmail" class="form form-control @error('textEmail') is-invalid @enderror" value="{{ old('textEmail') }}" placeholder="contoh : apm@gmail.com">
+                    @error('textEmail')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                  <div class="form form-group mt-3">
+                    <label for="textPassword">Password</label>
+                    <input type="password" name="textPassword" id="textPassword" class="form form-control @error('textPassword') is-invalid @enderror">
+                    @error('textPassword')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                  <button type="submit" class="btn btn-success btn-md mt-4 btn-block"><i class="bi bi-card-checklist"></i> Register</button>
+                </form>
               </div>
             </div>
 
